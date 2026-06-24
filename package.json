@@ -1,0 +1,51 @@
+{
+  "name": "@wql00/xpra-vue-client",
+  "version": "0.1.0",
+  "description": "Xpra HTML5 client refactored for Vue / modern bundlers (Vite, Webpack 5).",
+  "keywords": [
+    "xpra",
+    "html5",
+    "vue",
+    "remote-desktop",
+    "vnc"
+  ],
+  "homepage": "https://github.com/wql00/xpra-vue-client#readme",
+  "bugs": {
+    "url": "https://github.com/wql00/xpra-vue-client/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wql00/xpra-vue-client.git"
+  },
+  "license": "MPL-2.0",
+  "author": "wql00",
+  "sideEffects": [
+    "./src/index.ts"
+  ],
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./src/index.ts",
+      "require": "./dist/index.cjs"
+    },
+    "./workers/*": "./src/workers/*",
+    "./lib/*": "./src/lib/*"
+  },
+  "main": "./src/index.ts",
+  "module": "./src/index.ts",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "src",
+    "dist"
+  ],
+  "scripts": {
+    "build": "unbuild && tsc -p tsconfig.build.json || true"
+  },
+  "peerDependencies": {
+    "interactjs": ">=1.10"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
